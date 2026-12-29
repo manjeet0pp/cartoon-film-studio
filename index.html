@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131a">
+    <title>Framefolk — Cartoon Film Studio</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Framefolk home">
+          <span class="brand-mark">f<span>.</span></span>
+          <span class="brand-copy"><strong>framefolk</strong><small>cartoon film studio</small></span>
+        </a>
+        <div class="project-title">
+          <span class="live-dot"></span>
+          <input id="project-title" aria-label="Project title" value="The Little Kite">
+          <span class="saved-label" id="save-status">All changes saved</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="new-project" title="New project" aria-label="New project">＋</button>
+          <button class="button button-quiet" id="open-project">Open project</button>
+          <button class="button button-quiet" id="save-project">Save project</button>
+          <button class="button button-primary" id="export-project">Export film <span aria-hidden="true">↗</span></button>
+        </div>
+      </header>
+
+      <main class="studio-layout">
+        <aside class="left-rail">
+          <nav class="tool-nav" aria-label="Studio tools">
+            <button class="nav-item active" data-panel="story"><span class="nav-icon">▤</span><span>Story</span></button>
+            <button class="nav-item" data-panel="characters"><span class="nav-icon">♙</span><span>Cast</span></button>
+            <button class="nav-item" data-panel="scenes"><span class="nav-icon">▧</span><span>Scenes</span></button>
+            <button class="nav-item" data-panel="audio"><span class="nav-icon">♫</span><span>Audio</span></button>
+          </nav>
+          <div class="rail-bottom"><span class="avatar">FF</span><span>Local project</span></div>
+        </aside>
+
+        <aside class="library-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow" id="panel-eyebrow">YOUR PROJECT</p><h1 id="panel-title">Story</h1></div>
+            <button class="icon-button small" id="panel-add" title="Add to project" aria-label="Add to project">＋</button>
+          </div>
+          <section class="tool-panel active" id="panel-story">
+            <div class="panel-intro"><strong>Start with your story</strong><p>Bring a script or sketch out scenes right here.</p></div>
+            <button class="import-card" id="import-script-trigger"><span class="import-icon">↥</span><span><strong>Import screenplay</strong><small>.txt, .fdx or .json</small></span><span class="chevron">›</span></button>
+            <button class="button button-outline full-width project-json-export" id="export-project-json">↓ Export project JSON</button>
+            <div class="section-label"><span>SCENES</span><button class="text-button" id="add-scene">＋ Add</button></div>
+            <div class="scene-list" id="scene-list"></div>
+            <div class="tip-card"><span class="tip-spark">✳</span><p><strong>A little tip</strong><br>Scenes are your film's building blocks. Give each one a place, a moment and a line to say.</p></div>
+          </section>
+          <section class="tool-panel" id="panel-characters">
+            <div class="panel-intro"><strong>Your cast, made consistent</strong><p>Characters stay the same from scene to scene.</p></div>
+            <div id="character-list" class="character-list"></div>
+            <button class="button button-outline full-width" id="add-character">＋ Create character</button>
+            <div class="subsection-title">Character details</div>
+            <div id="character-editor" class="editor-fields"></div>
+          </section>
+          <section class="tool-panel" id="panel-scenes">
+            <div class="panel-intro"><strong>Build a setting</strong><p>Pick a hand-crafted cartoon location for the selected scene.</p></div>
+            <label class="field-label" for="background-select">LOCATION</label>
+            <select id="background-select" class="select-control">
+              <option value="village">Sunny village</option><option value="room">Cozy room</option>
+              <option value="school">School yard</option><option value="street">City street</option>
+              <option value="city">City skyline</option><option value="night">Moonlit night</option>
+            </select>
+            <button class="button button-primary full-width" id="apply-background">Use this setting</button>
+            <div class="subsection-title">Scene objects</div>
+            <p class="muted small-copy">Add or remove illustrated objects in the selected setting.</p>
+            <div class="object-grid">
+              <button class="object-chip" data-object="tree">🌳 Tree</button><button class="object-chip" data-object="cloud">☁ Cloud</button>
+              <button class="object-chip" data-object="kite">🪁 Kite</button><button class="object-chip" data-object="bench">▰ Bench</button>
+              <button class="object-chip" data-object="flower">✿ Flowers</button><button class="object-chip" data-object="lamp">⌁ Lamp</button>
+            </div>
+            <div class="subsection-title">Scene direction</div>
+            <label class="field-label" for="camera-select">CAMERA MOVE</label>
+            <select id="camera-select" class="select-control"><option value="still">Still frame</option><option value="push">Gentle push in</option><option value="pan">Slow pan</option></select>
+          </section>
+          <section class="tool-panel" id="panel-audio">
+            <div class="panel-intro"><strong>Give your story a voice</strong><p>Use your device's speech voices or add your own recording.</p></div>
+            <label class="upload-row" for="voice-upload"><span class="upload-symbol">♫</span><span><strong>Upload scene audio</strong><small>MP3, WAV, OGG or M4A</small></span><span>＋</span></label>
+            <input id="voice-upload" type="file" accept="audio/*" hidden>
+            <label class="upload-row music-upload-row" for="music-upload"><span class="upload-symbol">♬</span><span><strong>Upload background music</strong><small>MP3, WAV, OGG or M4A</small></span><span>＋</span></label>
+            <input id="music-upload" type="file" accept="audio/*" hidden>
+            <label class="upload-row" for="sfx-upload"><span class="upload-symbol">✳</span><span><strong>Upload scene sound effect</strong><small>Attached to the selected scene</small></span><span>＋</span></label>
+            <input id="sfx-upload" type="file" accept="audio/*" hidden>
+            <div class="section-label"><span>HINDI VOICE</span><span class="status-pill" id="speech-support">Checking</span></div>
+            <label class="field-label" for="voice-select">VOICE OVERRIDE</label><select class="select-control" id="voice-select"><option value="">Use character voice settings</option></select>
+            <p class="muted small-copy">Set each cast member's voice style and, when installed, their specific Hindi voice in Cast. Browser voice lists do not identify age or gender automatically.</p>
+            <div class="range-label"><label for="voice-rate">Speaking pace</label><output id="voice-rate-value">1.0×</output></div><input id="voice-rate" type="range" min="0.65" max="1.35" value="1" step="0.05">
+            <div class="range-label"><label for="voice-pitch">Voice pitch</label><output id="voice-pitch-value">1.0</output></div><input id="voice-pitch" type="range" min="0.6" max="1.5" value="1" step="0.05">
+            <button class="button button-outline full-width" id="speak-dialogue">▶ Preview dialogue</button>
+            <p class="muted small-copy">Speech preview uses installed browser voices. Upload a recording above to include dialogue audio in the exported film.</p>
+            <div class="subsection-title">Dialogue timing</div>
+            <div class="two-fields"><label><span>IN</span><input id="subtitle-start" type="number" min="0" step="0.1" value="0.4"></label><label><span>OUT</span><input id="subtitle-end" type="number" min="0" step="0.1" value="4.5"></label></div>
+            <button class="text-button" id="download-srt">↓ Download subtitles (.srt)</button>
+            <div class="audio-file" id="audio-file-state">No scene recording attached</div>
+          </section>
+        </aside>
+
+        <section class="work-area">
+          <div class="work-toolbar">
+            <div class="crumb"><span>MY FILMS</span><b>/</b><strong id="crumb-scene">Scene 01</strong></div>
+            <div class="toolbar-controls">
+              <label class="format-switch"><span>FORMAT</span><select id="format-select" aria-label="Video format"><option value="landscape">16:9 Landscape</option><option value="portrait">9:16 Portrait</option></select></label>
+              <button class="icon-button small" id="fit-stage" title="Fit preview" aria-label="Fit preview">⛶</button>
+              <button class="icon-button small" id="fullscreen" title="Full screen preview" aria-label="Full screen preview">⤢</button>
+            </div>
+          </div>
+          <div class="stage-wrap" id="stage-wrap">
+            <div class="stage-frame landscape" id="stage-frame">
+              <canvas id="film-canvas" width="1280" height="720" aria-label="Animated cartoon preview"></canvas>
+              <div class="stage-overlay"><span class="recording-badge" id="recording-badge"><i></i> RECORDING</span><span class="stage-resolution" id="stage-resolution">1280 × 720</span></div>
+              <div class="stage-title-overlay"><span id="stage-scene-number">01</span><strong id="stage-scene-title">The kite flies away</strong></div>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="transport-left"><button class="transport-button" id="stop-playback" title="Stop">■</button><button class="play-button" id="play-film" title="Play film">▶</button><span class="timecode" id="timecode">00:00 <span>/ 00:08</span></span></div>
+            <div class="playback-progress"><input id="scrubber" type="range" min="0" max="100" value="0" aria-label="Film playback position"><span id="progress-time">00:00</span></div>
+            <div class="transport-right"><button class="transport-button" id="record-film" title="Record WebM video">●</button><span>Export .webm</span></div>
+          </div>
+          <section class="timeline">
+            <div class="timeline-heading"><div><strong>Timeline</strong><span id="timeline-summary">1 scene · 8 sec</span></div><div class="timeline-actions"><button class="text-button" id="add-timeline-scene">＋ Scene</button><button class="text-button" id="download-subtitles">▤ Subtitles</button></div></div>
+            <div class="track-head"><span class="track-name"><i class="track-dot scene-dot"></i> SCENES</span><div class="scene-track" id="timeline-scenes"></div></div>
+            <div class="track-head"><span class="track-name"><i class="track-dot dialogue-dot"></i> DIALOGUE</span><div class="dialogue-track" id="timeline-dialogue"></div></div>
+            <div class="track-head"><span class="track-name"><i class="track-dot" style="background:var(--pink)"></i> SFX</span><div class="sfx-track" id="timeline-sfx"></div></div>
+            <div class="track-head"><span class="track-name"><i class="track-dot music-dot"></i> MUSIC</span><div class="music-track" id="timeline-music"><span>Upload audio to add a music bed</span></div></div>
+          </section>
+        </section>
+
+        <aside class="inspector">
+          <div class="inspector-heading"><div><p class="eyebrow">SCENE SETTINGS</p><h2>Inspector</h2></div><button class="icon-button small" title="More scene actions" id="scene-menu">···</button></div>
+          <div class="inspector-tabs"><button class="inspector-tab active" data-inspector="scene">Scene</button><button class="inspector-tab" data-inspector="motion">Motion</button></div>
+          <section class="inspector-content active" id="inspector-scene">
+            <div class="mini-preview" id="mini-preview"></div>
+            <label class="field-label" for="scene-title">SCENE NAME</label><input id="scene-title" class="text-control" value="The kite flies away">
+            <div class="section-label"><span>CAST IN SCENE</span><button class="text-button" id="cast-add">Edit</button></div>
+            <div id="scene-cast" class="scene-cast"></div>
+            <label class="field-label" for="scene-speaker">DIALOGUE SPEAKER</label>
+            <select id="scene-speaker" class="select-control"><option value="">No character assigned</option></select>
+            <label class="field-label" for="scene-dialogue">DIALOGUE</label><textarea id="scene-dialogue" rows="4" placeholder="Type a line of dialogue..."></textarea>
+            <div class="range-label"><label for="scene-duration">Scene length</label><output id="duration-value">8 sec</output></div><input id="scene-duration" type="range" min="3" max="30" value="8" step="1">
+            <div class="section-label"><span>TRANSITION</span></div><select id="transition-select" class="select-control"><option value="cut">Cut</option><option value="fade">Fade through black</option><option value="dissolve">Soft dissolve</option></select>
+            <div class="section-label"><span>SUBTITLES</span><label class="toggle"><input id="subtitle-toggle" type="checkbox" checked><span></span></label></div>
+            <p class="muted small-copy">Dialogue appears as captions in your film.</p>
+            <div class="audio-file" id="sfx-file-state">No scene sound effect attached</div>
+          </section>
+          <section class="inspector-content" id="inspector-motion">
+            <div class="motion-intro"><span class="motion-icon">✳</span><strong>Bring characters to life</strong><p>Pick a movement. It plays in the preview and is included in your recording.</p></div>
+            <div class="motion-grid">
+              <button class="motion-card selected" data-motion="idle"><span>◎</span><strong>Idle</strong><small>Gentle breathing</small></button>
+              <button class="motion-card" data-motion="walk"><span>♙</span><strong>Walk</strong><small>Step in place</small></button>
+              <button class="motion-card" data-motion="run"><span>↗</span><strong>Run</strong><small>Quick steps</small></button>
+              <button class="motion-card" data-motion="talk"><span>◡</span><strong>Talk</strong><small>Speaking gestures</small></button>
+              <button class="motion-card" data-motion="wave"><span>✋</span><strong>Wave</strong><small>Friendly greeting</small></button>
+              <button class="motion-card" data-motion="blink"><span>◉</span><strong>Blink</strong><small>Natural blinking</small></button>
+            </div>
+            <label class="field-label" for="expression-select">FACIAL EXPRESSION</label>
+            <select id="expression-select" class="select-control"><option value="neutral">Neutral</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="surprised">Surprised</option></select>
+            <div class="subsection-title">Camera</div>
+            <label class="field-label" for="camera-zoom">ZOOM</label><div class="range-label"><span>Wide</span><output id="zoom-value">1.0×</output></div><input id="camera-zoom" type="range" min="0.8" max="1.4" value="1" step="0.05">
+            <div class="range-label"><label for="camera-pan">HORIZONTAL PAN</label><output id="pan-value">0</output></div><input id="camera-pan" type="range" min="-120" max="120" value="0" step="5">
+          </section>
+          <div class="inspector-footer"><span class="local-lock">◇</span><span>Saved privately on this device</span></div>
+        </aside>
+      </main>
+      <input id="project-file" type="file" accept=".json,application/json" hidden>
+      <input id="script-file" type="file" accept=".txt,.fdx,.json,text/plain,application/json" hidden>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
